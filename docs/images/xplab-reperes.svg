@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="28" viewBox="0 0 236 28" role="img" aria-labelledby="titre">
+  <title id="titre">PHP, MariaDB et trois espaces</title>
+  <rect x="0" y="0" width="54" height="28" rx="14" fill="#3730a3"/>
+  <rect x="62" y="0" width="80" height="28" rx="14" fill="#215a73"/>
+  <rect x="150" y="0" width="86" height="28" rx="14" fill="#126056"/>
+  <g fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">
+    <text x="27" y="18">PHP</text>
+    <text x="102" y="18">MariaDB</text>
+    <text x="193" y="18">3 espaces</text>
+  </g>
+</svg>

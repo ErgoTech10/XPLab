@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="XPLab">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#215a73"/>
+      <stop offset="1" stop-color="#34318b"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#fond)"/>
+  <path d="M8 8.5C14.2 8.5 17.8 23.5 24 23.5" fill="none" stroke="#7ee8d8" stroke-width="3.25" stroke-linecap="round"/>
+  <path d="M8 23.5C14.2 23.5 17.8 8.5 24 8.5" fill="none" stroke="#f6f8ff" stroke-width="3.25" stroke-linecap="round"/>
+  <circle cx="24" cy="8.5" r="2.6" fill="#fde68a" stroke="#263d6d" stroke-width="1.15"/>
+</svg>

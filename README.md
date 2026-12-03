@@ -1,7 +1,26 @@
-# XPLab
+<p align="center">
+  <img src="docs/images/xplab-icone.svg" width="72" height="72" alt="Logo XPLab">
+</p>
+
+<h1 align="center">XPLab</h1>
+
+<p align="center"><strong>Portail de gestion des expérimentations du LIUM</strong></p>
+
+<p align="center">
+  <img src="docs/images/xplab-reperes.svg" width="236" height="28" alt="PHP, MariaDB et trois espaces">
+</p>
+
+<p align="center">
+  <a href="#le-besoin">🎯 Le besoin</a> ·
+  <a href="#fonctionnalités">🧪 Fonctionnalités</a> ·
+  <a href="#architecture-et-données">🗂️ Architecture</a> ·
+  <a href="#lancer-la-démonstration">▶️ Démonstration</a> ·
+  <a href="#équipe">👥 Équipe</a>
+</p>
 
 XPLab est un portail web développé par ErgoTech10 pour faciliter l’organisation des expérimentations du Laboratoire d’Informatique de l’Université du Mans (LIUM). Il relie la préparation des études, les candidatures, les réservations et le suivi des participations dans une même application.
 
+> [!NOTE]
 > Cette première étape présente le projet et sa conception. Les sources de l’application et le ZIP de démonstration seront ajoutés ensuite.
 
 ## Le besoin
@@ -22,9 +41,9 @@ La base de données et l’application web couvrent le parcours du participant, 
 
 | Espace | Actions disponibles |
 | --- | --- |
-| **Participant** | Renseigner son profil, consulter les études compatibles, réserver ou annuler un créneau et retrouver ses inscriptions et ses documents. |
-| **Enseignant-chercheur** | Créer une étude, définir ses critères, traiter les candidatures, suivre les séances et consulter les statistiques de participation. |
-| **Gestionnaire de laboratoire** | Consulter le planning, traiter les demandes de créneaux, gérer la disponibilité des salles et des équipements et suivre leur utilisation. |
+| 👤 **Participant** | Renseigner son profil, consulter les études compatibles, réserver ou annuler un créneau et retrouver ses inscriptions et ses documents. |
+| 🔬 **Enseignant-chercheur** | Créer une étude, définir ses critères, traiter les candidatures, suivre les séances et consulter les statistiques de participation. |
+| 📅 **Gestionnaire de laboratoire** | Consulter le planning, traiter les demandes de créneaux, gérer la disponibilité des salles et des équipements et suivre leur utilisation. |
 
 ## Architecture et données
 
