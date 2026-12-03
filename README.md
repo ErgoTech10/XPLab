@@ -1,0 +1,114 @@
+# XPLab
+
+XPLab est un portail web développé par ErgoTech10 pour faciliter l’organisation des expérimentations du Laboratoire d’Informatique de l’Université du Mans (LIUM). Il relie la préparation des études, les candidatures, les réservations et le suivi des participations dans une même application.
+
+> Cette première étape présente le projet et sa conception. Les sources de l’application et le ZIP de démonstration seront ajoutés ensuite.
+
+## Le besoin
+
+Une expérimentation mobilise des participants, une équipe de recherche, des salles et des équipements. Le laboratoire doit pouvoir coordonner ces ressources et suivre chaque participation, de la candidature à la présence en séance.
+
+Le cahier des charges décrit six profils. Il détaille les besoins du participant, de l’enseignant-chercheur, du gestionnaire de laboratoire, du responsable d’équipe de recherche, du directeur de laboratoire et de l’administrateur.
+
+La base de données et l’application web couvrent le parcours du participant, de l’enseignant-chercheur et du gestionnaire de laboratoire.
+
+1. L’enseignant-chercheur prépare l’étude et définit les critères de participation.
+2. Le gestionnaire planifie les séances selon la disponibilité des salles et du matériel.
+3. Le participant consulte les études compatibles avec son profil et réserve un créneau après avoir donné son consentement.
+4. L’enseignant-chercheur examine les candidatures lorsque l’étude requiert une validation.
+5. Après la séance, l’enseignant-chercheur enregistre la présence et l’éventuelle rétribution.
+
+## Fonctionnalités
+
+| Espace | Actions disponibles |
+| --- | --- |
+| **Participant** | Renseigner son profil, consulter les études compatibles, réserver ou annuler un créneau et retrouver ses inscriptions et ses documents. |
+| **Enseignant-chercheur** | Créer une étude, définir ses critères, traiter les candidatures, suivre les séances et consulter les statistiques de participation. |
+| **Gestionnaire de laboratoire** | Consulter le planning, traiter les demandes de créneaux, gérer la disponibilité des salles et des équipements et suivre leur utilisation. |
+
+## Architecture et données
+
+Le portail utilise **PHP** et **MariaDB**. Les contrôleurs traitent les actions des utilisateurs, les modèles accèdent aux données avec PDO et les vues affichent les espaces de l’application.
+
+| Dossier | Contenu |
+| --- | --- |
+| `public/` | Point d’entrée web et ressources de l’interface. |
+| `app/` | Contrôleurs, modèles, vues et services partagés. |
+| `bdd/rendu/` | Scripts de création, d’insertion et d’exploitation de la base. |
+| `bdd/migrations/` | Évolutions du schéma nécessaires à l’application. |
+| `config/` | Exemple de configuration. |
+| `scripts/` | Lanceur local et scripts de maintenance. |
+
+Le modèle distingue **l’inscription à une étude** de **la réservation d’une séance**. Une même inscription peut ainsi être associée à plusieurs créneaux, avec un suivi propre à chaque réservation. Les contrôles de disponibilité prennent en compte les chevauchements tout en autorisant les séances consécutives.
+
+Le modèle initial a été décliné en SQL Server et en MySQL. La version MySQL est celle utilisée avec MariaDB pour le portail. Les scripts d’exploitation contiennent neuf procédures stockées réparties entre les trois profils. Exécutez le script de création sur une instance de développement. Il supprime puis recrée la base `XPLab_SAE3`.
+
+### Modèle conceptuel des données
+
+Le schéma représente le modèle initial, avant les ajouts nécessaires à l’application web.
+
+[![Modèle conceptuel des données XPLab avec les études, les participants et les ressources du laboratoire](docs/images/xplab-mcd.webp)](docs/images/xplab-mcd.webp)
+
+## Lancer la démonstration
+
+La démonstration utilise une base temporaire et des données fictives. Les données initiales sont rechargées au prochain lancement. Choisissez un profil depuis la page d’accueil pour explorer son espace.
+
+### Sous Windows
+
+1. Téléchargez `XPLab-Demo-Windows-x64.zip` et extrayez l’archive complète.
+2. Double-cliquez sur `Lancer XPLab.cmd`.
+3. Choisissez un profil de démonstration dans le navigateur. Gardez le terminal ouvert pendant l’essai. `Ctrl+C` arrête la démonstration.
+
+Le ZIP inclut Python, PHP et MariaDB en versions portables. Si le navigateur ne s’ouvre pas, utilisez l’adresse locale affichée dans le terminal.
+
+#### Préparer le ZIP depuis les sources
+
+Dans GitHub, lancez le workflow **Préparer la démo Windows** depuis **Actions**, puis récupérez `XPLab-Demo-Windows-x64.zip` dans les artefacts de l’exécution. Le workflow vérifie que le portail démarre avec les dépendances embarquées avant de fournir le ZIP.
+
+La même construction peut être lancée sous Windows depuis la racine des sources.
+
+```powershell
+.\scripts\paqueter-demo-windows.ps1
+```
+
+L’archive est créée dans `dist/`.
+
+### Sous Linux
+
+Installez **Bash**, **PHP CLI avec PDO MySQL**, les outils **MariaDB** (`mariadb`, `mariadbd`, `mariadb-install-db`) et **curl**. Depuis la racine des sources, exécutez la commande sous votre compte utilisateur.
+
+```bash
+bash ./lancer-demo-iut.sh
+```
+
+Ouvrez `http://127.0.0.1:8766/` dans votre navigateur. Appuyez sur `Ctrl+C` dans le terminal pour arrêter la démonstration.
+
+## Documentation
+
+| Document | Contenu |
+| --- | --- |
+| **Cahier des charges** | Besoins, scénarios d’usage, spécifications fonctionnelles et maquettes. |
+| **Dossier de conception de la base de données** | Règles de gestion, dictionnaire des données et modèles conceptuel et logique. |
+| **Manuel utilisateur** | Parcours illustrés pour les participants, les enseignants-chercheurs et les gestionnaires. |
+
+## Équipe
+
+- Berat DASTAN
+- Yannis CHEVALLIER
+- Maceo MORIN
+
+ErgoTech10 a mené le projet de l’analyse des besoins jusqu’à la réalisation d’une application de démonstration, en passant par les maquettes d’interface et la conception de la base de données. Le projet a été planifié sur une base de **120 heures par membre de l’équipe**, soit **360 heures au total**.
+
+## Contributions
+
+| Activité | Berat DASTAN | Yannis CHEVALLIER | Maceo MORIN |
+| --- | ---: | ---: | ---: |
+| Analyse | 45 % | 30 % | 25 % |
+| Conception de la base de données | 35 % | 30 % | 35 % |
+| Codage et tests | 35 % | 35 % | 30 % |
+| Manuel utilisateur | 25 % | 35 % | 40 % |
+| **Répartition globale** | **35 %** | **32,5 %** | **32,5 %** |
+
+Berat DASTAN a pris en charge les parties 1 à 5 du cahier des charges hors maquettes Figma, notamment l’analyse fonctionnelle, les scénarios d’usage, l’architecture et les parcours de navigation. Il a aussi travaillé sur les scripts SQL Server et MySQL du modèle initial.
+
+Yannis CHEVALLIER et Maceo MORIN ont réalisé ensemble les maquettes Figma, la planification, l’analyse des risques et les annexes du cahier des charges. Le tableau reprend aussi la participation des trois membres à la conception de la base, au codage, aux tests et au manuel utilisateur.
