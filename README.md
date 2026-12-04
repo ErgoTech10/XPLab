@@ -42,8 +42,14 @@ La base de données et l’application web couvrent le parcours du participant, 
 | Espace | Actions disponibles |
 | --- | --- |
 | 👤 **Participant** | Renseigner son profil, consulter les études compatibles, réserver ou annuler un créneau et retrouver ses inscriptions et ses documents. |
-| 🔬 **Enseignant-chercheur** | Créer une étude, définir ses critères, traiter les candidatures, suivre les séances et consulter les statistiques de participation. |
-| 📅 **Gestionnaire de laboratoire** | Consulter le planning, traiter les demandes de créneaux, gérer la disponibilité des salles et des équipements et suivre leur utilisation. |
+| 🔬 **Enseignant-chercheur** | Créer une étude, définir ses critères, associer ses documents, traiter les candidatures, émarger les séances, valider et émettre les rétributions, écrire aux participants et consulter les statistiques de participation. |
+| 📅 **Gestionnaire de laboratoire** | Consulter le planning, traiter les demandes de créneaux, gérer la disponibilité des salles et des équipements, suivre leur utilisation et régler les paramètres de l’application. |
+
+L’interface est disponible en français et en anglais, avec un thème clair et un thème sombre. L’entrée dans les trois espaces, le changement de langue et de thème et plusieurs actions courantes ont été testés au clavier.
+
+### Sécurité
+
+L’application utilise des requêtes SQL préparées, des jetons CSRF pour les formulaires et des contrôles d’accès par rôle. Un journal d’activité trace les opérations. Lors de la validation locale du 17 novembre 2026, 43 tests automatisés ont réussi. Ils couvraient notamment les injections SQL, les failles XSS, les droits d’accès, les sessions et la protection contre la force brute.
 
 ## Architecture et données
 
@@ -56,7 +62,8 @@ Le portail utilise **PHP** et **MariaDB**. Les contrôleurs traitent les actions
 | `bdd/rendu/` | Scripts de création, d’insertion et d’exploitation de la base. |
 | `bdd/migrations/` | Évolutions du schéma nécessaires à l’application. |
 | `config/` | Exemple de configuration. |
-| `scripts/` | Lanceur local et scripts de maintenance. |
+| `scripts/` | Préparation de la démo Windows, migrations et maintenance. |
+| Racine du dépôt | Lanceurs `Lancer XPLab.cmd` pour Windows et `lancer-demo-iut.sh` pour Linux. |
 
 Le modèle distingue **l’inscription à une étude** de **la réservation d’une séance**. Une même inscription peut ainsi être associée à plusieurs créneaux, avec un suivi propre à chaque réservation. Les contrôles de disponibilité prennent en compte les chevauchements tout en autorisant les séances consécutives.
 
@@ -128,6 +135,10 @@ ErgoTech10 a mené le projet de l’analyse des besoins jusqu’à la réalisati
 | Manuel utilisateur | 25 % | 35 % | 40 % |
 | **Répartition globale** | **35 %** | **32,5 %** | **32,5 %** |
 
-Berat DASTAN a pris en charge les parties 1 à 5 du cahier des charges hors maquettes Figma, notamment l’analyse fonctionnelle, les scénarios d’usage, l’architecture et les parcours de navigation. Il a aussi travaillé sur les scripts SQL Server et MySQL du modèle initial.
+Les pourcentages indiquent la part de chaque membre dans les activités du projet.
 
-Yannis CHEVALLIER et Maceo MORIN ont réalisé ensemble les maquettes Figma, la planification, l’analyse des risques et les annexes du cahier des charges. Le tableau reprend aussi la participation des trois membres à la conception de la base, au codage, aux tests et au manuel utilisateur.
+- **Berat DASTAN** a rédigé les parties 1 à 5 du cahier des charges, hors maquettes Figma, dont les fiches fonctionnelles et les parcours de navigation. Il a également contribué aux scripts SQL Server et MySQL, au codage et aux tests.
+- **Yannis CHEVALLIER** a participé à l’analyse des besoins et à la conception de la base de données. Il a contribué au codage et aux tests à parts égales avec Berat, ainsi qu’à la rédaction du manuel utilisateur.
+- **Maceo MORIN** a contribué à l’analyse des besoins, à la conception de la base de données, au codage et aux tests. Il a assuré la plus grande part du travail sur le manuel utilisateur.
+
+Yannis et Maceo ont aussi réalisé ensemble les maquettes Figma, la planification, l’analyse des risques et les annexes du cahier des charges.
