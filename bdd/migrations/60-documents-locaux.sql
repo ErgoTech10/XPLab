@@ -1,0 +1,7 @@
+ALTER TABLE Document
+    ADD COLUMN IF NOT EXISTS retire_le DATETIME NULL,
+    ADD COLUMN IF NOT EXISTS questions_locales TEXT NULL;
+
+ALTER TABLE ParticipationQuestionnaire
+    ADD COLUMN IF NOT EXISTS reponses_locales TEXT NULL,
+    ADD COLUMN IF NOT EXISTS verifie_le DATETIME NULL;

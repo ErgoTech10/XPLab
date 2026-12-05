@@ -21,7 +21,7 @@
 XPLab est un portail web développé par ErgoTech10 pour faciliter l’organisation des expérimentations du Laboratoire d’Informatique de l’Université du Mans (LIUM). Il relie la préparation des études, les candidatures, les réservations et le suivi des participations dans une même application.
 
 > [!NOTE]
-> Cette première étape présente le projet et sa conception. Les sources de l’application et le ZIP de démonstration seront ajoutés ensuite.
+> Les sources de l’application et les scripts SQL sont disponibles dans le dépôt. Le ZIP de démonstration Windows sera ajouté lors de la prochaine étape.
 
 ## Le besoin
 
@@ -62,8 +62,9 @@ Le portail utilise **PHP** et **MariaDB**. Les contrôleurs traitent les actions
 | `bdd/rendu/` | Scripts de création, d’insertion et d’exploitation de la base. |
 | `bdd/migrations/` | Évolutions du schéma nécessaires à l’application. |
 | `config/` | Exemple de configuration. |
-| `scripts/` | Préparation de la démo Windows, migrations et maintenance. |
-| Racine du dépôt | Lanceurs `Lancer XPLab.cmd` pour Windows et `lancer-demo-iut.sh` pour Linux. |
+| `scripts/` | Lanceur Python de la démo Windows depuis les sources, migrations et maintenance. |
+| `documents-demo/` | Notices et protocoles fictifs utilisés par la démo Linux. |
+| Racine du dépôt | Lanceur `lancer-demo-iut.sh` pour Linux. |
 
 Le modèle distingue **l’inscription à une étude** de **la réservation d’une séance**. Une même inscription peut ainsi être associée à plusieurs créneaux, avec un suivi propre à chaque réservation. Les contrôles de disponibilité prennent en compte les chevauchements tout en autorisant les séances consécutives.
 
@@ -81,23 +82,15 @@ La démonstration utilise une base temporaire et des données fictives. Les donn
 
 ### Sous Windows
 
-1. Téléchargez `XPLab-Demo-Windows-x64.zip` et extrayez l’archive complète.
-2. Double-cliquez sur `Lancer XPLab.cmd`.
-3. Choisissez un profil de démonstration dans le navigateur. Gardez le terminal ouvert pendant l’essai. `Ctrl+C` arrête la démonstration.
+Depuis les sources, la démo requiert **Python 3**, **PHP CLI avec PDO MySQL** et **MariaDB**. Le démarrage a été vérifié avec PHP 8.5.12 et MariaDB 10.4.32.
 
-Le ZIP inclut Python, PHP et MariaDB en versions portables. Si le navigateur ne s’ouvre pas, utilisez l’adresse locale affichée dans le terminal.
-
-#### Préparer le ZIP depuis les sources
-
-Dans GitHub, lancez le workflow **Préparer la démo Windows** depuis **Actions**, puis récupérez `XPLab-Demo-Windows-x64.zip` dans les artefacts de l’exécution. Le workflow vérifie que le portail démarre avec les dépendances embarquées avant de fournir le ZIP.
-
-La même construction peut être lancée sous Windows depuis la racine des sources.
+Placez `php.exe` dans `outils/php/` et les exécutables MariaDB dans `outils/mariadb/bin/`. Le dossier `outils/` est ignoré par Git. Les options `--php` et `--mariadb` permettent d’indiquer d’autres emplacements.
 
 ```powershell
-.\scripts\paqueter-demo-windows.ps1
+python .\scripts\lancer_demo.py
 ```
 
-L’archive est créée dans `dist/`.
+Ouvrez l’adresse locale affichée dans le terminal et choisissez un rôle. Appuyez sur `Ctrl+C` pour arrêter la démonstration.
 
 ### Sous Linux
 

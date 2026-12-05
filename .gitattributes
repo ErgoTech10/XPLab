@@ -1,0 +1,3 @@
+*.sh text eol=lf
+*.pdf binary
+/bdd/rendu/** -text whitespace=cr-at-eol

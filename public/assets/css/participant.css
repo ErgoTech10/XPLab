@@ -1,0 +1,23 @@
+.participant-filters {
+    margin-bottom: 1rem;
+}
+
+.participant-field {
+    display: grid;
+    gap: .45rem;
+}
+
+.participant-field textarea {
+    width: 100%;
+    padding: .6rem .75rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: .45rem;
+    resize: vertical;
+}
+
+.participant-days {
+    display: grid;
+    margin: .75rem 0;
+    gap: .45rem;
+}

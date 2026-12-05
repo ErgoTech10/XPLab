@@ -1,0 +1,3 @@
+Étude fictive destinée à tester le parcours XPLab. Aucune session réelle ne sera organisée.
+
+La démonstration enregistre le choix du créneau, la version de la notice, l’heure et l’adresse de connexion dans une base locale. Ces données de test sont supprimées à l’arrêt de la démonstration.

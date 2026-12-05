@@ -1,0 +1,348 @@
+.manager-tabs, .manager-calendar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+    margin: 0 0 1.2rem;
+}
+
+.manager-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+    align-items: end;
+    gap: .6rem;
+    margin: 1rem 0;
+}
+
+.manager-form {
+    display: grid;
+    gap: .85rem;
+    margin-top: .85rem;
+}
+
+.manager-form .manager-filters {
+    margin: 0;
+}
+
+.manager-filters label, .manager-form label:not(.check) {
+    display: grid;
+    min-width: 0;
+    gap: .3rem;
+    font-size: .87rem;
+    font-weight: 650;
+}
+
+.manager-filters :is(input, select), .manager-form :is(input:not([type="checkbox"]), select, textarea) {
+    width: 100%;
+    min-height: 2.6rem;
+    border: 1px solid var(--border);
+    border-radius: .38rem;
+    background: var(--tint);
+    padding: .45rem .62rem;
+}
+
+.manager-calendar-nav {
+    margin: .3rem 0 1.1rem;
+}
+
+.manager-calendar-nav .text-link {
+    margin: 0 .35rem;
+}
+
+.manager-calendar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: .7rem;
+}
+
+.manager-calendar-day {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.manager-calendar-day .manager-day {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: .65rem;
+}
+
+.manager-calendar-day .manager-day h3 {
+    grid-column: 1 / -1;
+}
+
+.manager-day {
+    min-width: 0;
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    padding: .65rem;
+}
+
+.manager-day h3, .manager-event h4 {
+    margin: 0;
+}
+
+.manager-day h3 {
+    font-size: .85rem;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+
+/* titres sobres : couleur du texte, soulignés seulement au survol ou au focus */
+.manager-day h3 a, .manager-event h4 a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.manager-day h3 a:hover, .manager-day h3 a:focus-visible,
+.manager-event h4 a:hover, .manager-event h4 a:focus-visible {
+    text-decoration: underline;
+}
+
+.manager-day.is-today {
+    border-color: var(--accent);
+    box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.manager-day.is-today h3 a, .today-label {
+    color: var(--accent);
+}
+
+.today-label {
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+.manager-day .manager-empty {
+    margin: .25rem 0 0;
+    font-size: .8125rem;
+    color: var(--muted);
+}
+
+.manager-event {
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: .4rem;
+    margin-top: .55rem;
+    padding: .5rem .6rem;
+}
+
+.manager-event.cancelled {
+    border-inline-start-color: var(--muted);
+    background: transparent;
+}
+
+.manager-event.cancelled h4 a {
+    text-decoration: line-through;
+}
+
+.manager-event .event-time {
+    display: block;
+    font-size: .8125rem;
+    font-weight: 650;
+    color: var(--muted);
+}
+
+/* titre limité à 3 lignes, coupé entre les mots (césure française) ; le titre complet reste dans le DOM et en infobulle */
+.manager-event h4 {
+    margin: .15rem 0 .2rem;
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.manager-event h4 a {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+.manager-event p {
+    margin: .2rem 0 0;
+    font-size: .8125rem;
+    line-height: 1.35;
+}
+
+.manager-event .event-meta {
+    color: var(--muted);
+}
+
+.manager-event .event-alert {
+    color: var(--danger);
+}
+
+.manager-event .tag {
+    margin-top: .35rem;
+}
+
+/* semaine et mois (hors grand écran) : les jours vides se réduisent pour laisser la place aux jours chargés */
+.manager-calendar:is(.manager-calendar-week, .manager-calendar-month) {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+:is(.manager-calendar-week, .manager-calendar-month) .manager-day {
+    flex: 1 1 14rem;
+}
+
+:is(.manager-calendar-week, .manager-calendar-month) .manager-day.is-empty {
+    flex: 0 1 8.5rem;
+}
+
+@media (max-width: 690px) {
+    .manager-calendar:is(.manager-calendar-week, .manager-calendar-month) {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    :is(.manager-calendar-week, .manager-calendar-month) .manager-day {
+        flex: none;
+    }
+
+    :is(.manager-calendar-week, .manager-calendar-month) .manager-day.is-empty {
+        flex: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: .2rem .6rem;
+        padding: .45rem .65rem;
+    }
+
+    .manager-day.is-empty .manager-empty {
+        margin: 0;
+    }
+}
+
+.manager-back {
+    margin: 0 0 .9rem;
+}
+
+.manager-details {
+    border-top: 1px solid var(--border);
+    padding-top: .85rem;
+    margin-top: 1rem;
+}
+
+.manager-equipment > p {
+    margin: 0;
+}
+
+.manager-list {
+    padding-inline-start: 1.3rem;
+}
+
+.manager-list:empty {
+    display: none;
+}
+
+.manager-list li + li {
+    margin-top: .48rem;
+}
+
+.manager-request .row-actions {
+    margin: 0;
+}
+
+/* horaires d'ouverture : une ligne par jour */
+.hours-form {
+    gap: .45rem;
+    margin-top: 0;
+}
+
+.hours-row {
+    display: grid;
+    grid-template-columns: 7rem repeat(2, minmax(0, 12rem));
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.hours-row legend {
+    float: left;
+    margin: 0;
+    font-size: .9rem;
+}
+
+.hours-row label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.hours-row input {
+    flex: 1;
+    min-height: 2.3rem;
+    padding: .3rem .5rem;
+    background: var(--tint);
+    border: 1px solid var(--border);
+    border-radius: .35rem;
+    color: var(--ink);
+}
+
+@media (max-width: 560px) {
+    .hours-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hours-row legend {
+        grid-column: 1 / -1;
+    }
+
+    .hours-row label {
+        display: grid;
+        gap: .2rem;
+    }
+}
+
+.manager-edit {
+    margin-top: 1.15rem;
+}
+
+meter {
+    inline-size: 5.4rem;
+    accent-color: var(--blue);
+}
+
+@media (min-width: 1240px) {
+    .manager-calendar-week {
+        flex-wrap: nowrap;
+    }
+
+    .manager-calendar-week .manager-day {
+        flex: 1 1 0;
+    }
+
+    .manager-calendar-week .manager-day.is-empty {
+        flex: 0 0 6.5rem;
+    }
+
+    /* mois : grille de 7 colonnes alignées ; les jours vides restent en place mais très discrets */
+    .manager-calendar.manager-calendar-month {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .manager-calendar-month .manager-day.is-empty {
+        background: transparent;
+    }
+
+    .manager-calendar-month .manager-day.is-empty .manager-empty {
+        display: none;
+    }
+
+    .month-start-2 .manager-day:first-child { grid-column-start: 2; }
+    .month-start-3 .manager-day:first-child { grid-column-start: 3; }
+    .month-start-4 .manager-day:first-child { grid-column-start: 4; }
+    .month-start-5 .manager-day:first-child { grid-column-start: 5; }
+    .month-start-6 .manager-day:first-child { grid-column-start: 6; }
+    .month-start-7 .manager-day:first-child { grid-column-start: 7; }
+}

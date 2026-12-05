@@ -1,0 +1,1 @@
+ALTER TABLE Notification ADD COLUMN IF NOT EXISTS courriel_detail VARCHAR(1000) NULL;

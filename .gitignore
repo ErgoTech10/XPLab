@@ -1,0 +1,7 @@
+/config/config.local.php
+/config/parametres.json
+/.demo/
+/stockage/
+/outils/
+/dist/
+__pycache__/
