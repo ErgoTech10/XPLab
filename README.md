@@ -20,9 +20,6 @@
 
 XPLab est un portail web développé par ErgoTech10 pour faciliter l’organisation des expérimentations du Laboratoire d’Informatique de l’Université du Mans (LIUM). Il relie la préparation des études, les candidatures, les réservations et le suivi des participations dans une même application.
 
-> [!NOTE]
-> Les sources de l’application et les scripts SQL sont disponibles dans le dépôt. Le ZIP de démonstration Windows sera ajouté lors de la prochaine étape.
-
 ## Le besoin
 
 Une expérimentation mobilise des participants, une équipe de recherche, des salles et des équipements. Le laboratoire doit pouvoir coordonner ces ressources et suivre chaque participation, de la candidature à la présence en séance.
@@ -62,9 +59,9 @@ Le portail utilise **PHP** et **MariaDB**. Les contrôleurs traitent les actions
 | `bdd/rendu/` | Scripts de création, d’insertion et d’exploitation de la base. |
 | `bdd/migrations/` | Évolutions du schéma nécessaires à l’application. |
 | `config/` | Exemple de configuration. |
-| `scripts/` | Lanceur Python de la démo Windows depuis les sources, migrations et maintenance. |
+| `scripts/` | Lanceur Python, préparation du ZIP Windows, migrations et maintenance. |
 | `documents-demo/` | Notices et protocoles fictifs utilisés par la démo Linux. |
-| Racine du dépôt | Lanceur `lancer-demo-iut.sh` pour Linux. |
+| Racine du dépôt | Lanceurs `Lancer XPLab.cmd` pour le ZIP Windows et `lancer-demo-iut.sh` pour Linux. |
 
 Le modèle distingue **l’inscription à une étude** de **la réservation d’une séance**. Une même inscription peut ainsi être associée à plusieurs créneaux, avec un suivi propre à chaque réservation. Les contrôles de disponibilité prennent en compte les chevauchements tout en autorisant les séances consécutives.
 
@@ -82,6 +79,17 @@ La démonstration utilise une base temporaire et des données fictives. Les donn
 
 ### Sous Windows
 
+Le ZIP `XPLab-Demo-Windows-x64.zip` inclut XPLab, Python, PHP et MariaDB pour Windows x64. Les archives publiées sont accessibles depuis les [versions du dépôt](https://github.com/ErgoTech10/XPLab/releases).
+
+1. Extrayez l’intégralité du ZIP dans un dossier accessible en écriture.
+2. Double-cliquez sur `Lancer XPLab.cmd`.
+3. Sélectionnez un profil dans le navigateur. Le terminal affiche aussi l’adresse à ouvrir.
+
+Gardez le terminal ouvert pendant la démonstration. Appuyez sur `Ctrl+C` pour l’arrêter.
+
+<details>
+<summary>Lancer depuis les sources ou générer le ZIP</summary>
+
 Depuis les sources, la démo requiert **Python 3**, **PHP CLI avec PDO MySQL** et **MariaDB**. Le démarrage a été vérifié avec PHP 8.5.12 et MariaDB 10.4.32.
 
 Placez `php.exe` dans `outils/php/` et les exécutables MariaDB dans `outils/mariadb/bin/`. Le dossier `outils/` est ignoré par Git. Les options `--php` et `--mariadb` permettent d’indiquer d’autres emplacements.
@@ -91,6 +99,10 @@ python .\scripts\lancer_demo.py
 ```
 
 Ouvrez l’adresse locale affichée dans le terminal et choisissez un rôle. Appuyez sur `Ctrl+C` pour arrêter la démonstration.
+
+Pour générer le ZIP sur GitHub, lancez le workflow [Préparer la démo Windows](https://github.com/ErgoTech10/XPLab/actions/workflows/demo-windows.yml). Récupérez `XPLab-Demo-Windows-x64.zip` dans les artefacts de l’exécution une fois celle-ci terminée avec succès.
+
+</details>
 
 ### Sous Linux
 
